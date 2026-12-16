@@ -1,3 +1,9 @@
+❤ Ủng hộ tác giả
+Game được làm bởi một người, miễn phí. Nếu bạn thấy vui, mời tác giả một ly cà phê:
+
+Venmo: https://venmo.com/u/Tuyen-Pham-10
+PayPal: https://www.paypal.me/TuyenPham319
+
 # SMARTBOT AI2
 ## Advanced Artificial Intelligence Architecture for Counter-Strike 1.6
 
