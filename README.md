@@ -1,9 +1,278 @@
-❤ Ủng hộ tác giả
+❤ Ủng hộ tác giả (support me)
 Game được làm bởi một người, miễn phí. Nếu bạn thấy vui, mời tác giả một ly cà phê:
 
 Venmo: https://venmo.com/u/Tuyen-Pham-10
 PayPal: https://www.paypal.me/TuyenPham319
 
+# SMARTBOT AI2
+## Advanced Artificial Intelligence Architecture for Counter-Strike 1.6
+
+**Project:** SmartBot AI2  
+**Platform:** Counter-Strike 1.6 – GoldSrc Engine  
+**Architecture:** Multi-Layer Tactical AI + Navigation Intelligence + Adaptive Learning  
+**Execution Engine:** YaPB  
+**AI Advisor:** Qwen (Optional)
+
+---
+
+# 1. Introduction
+
+SmartBot AI2 is an advanced artificial intelligence system designed to improve the intelligence, environmental awareness, and tactical behavior of bots in Counter-Strike 1.6.
+
+Rather than relying exclusively on predefined behaviors such as patrolling, pathfinding, enemy detection, and attacking, AI2 aims to create a more intelligent system capable of:
+
+- Understanding battlefield situations.
+- Analyzing positions and potential threats.
+- Learning and remembering map structures.
+- Recording and adapting previously observed navigation routes.
+- Selecting appropriate tactical strategies.
+- Coordinating actions with teammates.
+- Detecting stuck situations and finding alternative solutions.
+- Adapting behavior based on changing match conditions.
+
+The ultimate goal is to create bots that behave more like real human players: thinking before acting, cooperating with teammates, adapting their strategies, and avoiding repetitive or ineffective decisions.
+
+# 2. AI2 Design Philosophy
+
+AI2 is built around five fundamental principles.
+
+### 2.1. Smart, Not Just Fast
+
+Intelligent bots are not simply bots that move faster or shoot more accurately.
+
+A truly intelligent bot should understand:
+
+- When to attack.
+- When to defend.
+- When to retreat.
+- When to support teammates.
+- When to change routes.
+- When to wait for a better opportunity.
+
+### 2.2. Situational Awareness
+
+Bots must evaluate their surroundings before making decisions.
+
+Examples include:
+
+- An enemy appearing ahead.
+- A teammate engaging in combat.
+- An area presenting a potential ambush threat.
+- A route repeatedly resulting in failure.
+- A mission requiring bomb protection or hostage rescue.
+
+### 2.3. Adaptive Navigation
+
+Bots should not depend entirely on fixed navigation routes.
+
+The system should record previously traveled paths, detect obstacles, evaluate movement possibilities, and continuously improve its map knowledge through actual gameplay.
+
+### 2.4. Team Intelligence
+
+Each bot may have an individual responsibility while remaining part of a coordinated team strategy.
+
+Not every bot should focus on the same target or follow the same route.
+
+### 2.5. Non-Blocking Intelligence
+
+AI analysis must never interrupt the bot's normal execution.
+
+If the Qwen service becomes unavailable or responds slowly, AI2 must continue operating independently.
+
+---
+
+# 3. Overall Architecture
+
+AI2 uses a distributed responsibility model consisting of three major components.
+
+## 3.1. AI2 – Strategic Intelligence
+
+AI2 serves as the central tactical coordination system.
+
+Responsibilities:
+
+- Analyze battlefield situations.
+- Determine tactical objectives.
+- Distribute tasks among bots.
+- Select appropriate navigation routes.
+- Adjust strategies as conditions change.
+- Evaluate bot performance.
+
+AI2 determines what bots should do and where they should go.
+
+## 3.2. Qwen – Cognitive Advisor (Optional)
+
+Qwen acts as an AI-powered cognitive advisor.
+
+Its intended responsibilities include:
+
+- Analyzing operational data.
+- Detecting abnormal bot behavior.
+- Suggesting solutions when bots become stuck.
+- Evaluating ineffective navigation routes.
+- Recommending tactical improvements.
+- Assisting with map and Live Graph analysis.
+
+Qwen does not directly control frame-by-frame bot movement.
+
+All Qwen responses must be processed asynchronously. AI2 must remain operational even when Qwen is unavailable.
+
+## 3.3. YaPB – Movement and Combat Execution
+
+YaPB handles proven movement and combat execution systems.
+
+Responsibilities:
+
+- Pathfinding.
+- Movement.
+- Jumping.
+- Velocity control.
+- Collision handling.
+- Combat execution.
+- Weapon handling.
+- Target engagement.
+
+YaPB executes movement and combat based on objectives assigned by AI2.
+
+This separation minimizes conflicts between multiple systems attempting to control the same bot.
+
+---
+
+# 4. Core Artificial Intelligence Algorithms
+
+## 4.1. Environmental Perception
+
+Bots must continuously collect information about their surrounding environment.
+
+Important data includes:
+
+- Current position.
+- Movement direction.
+- Obstacles.
+- Terrain structure.
+- Accessible paths.
+- Teammate positions.
+- Detected enemies.
+- Current mission status.
+
+The system uses environmental and visibility checks to determine what a bot can observe and where it can move.
+
+Fundamental principle:
+
+**Bots should make decisions based on information they can legitimately perceive within the game environment.**
+
+No wallhacks or unauthorized enemy-position information should be used.
+
+## 4.2. Navigation Intelligence
+
+One of the most important components of AI2 is its navigation system.
+
+Instead of relying exclusively on fixed routes, AI2 aims to combine:
+
+- BSP Map Structure.
+- Navigation Graph.
+- Visibility Graph.
+- Observed Routes.
+- Remembered Edges.
+- Live Graph.
+
+### Navigation Graph
+
+Represents the map as interconnected nodes and edges.
+
+Each node represents a navigable position or an area that needs to be remembered.
+
+Edges represent possible movement connections between positions.
+
+### Visibility Graph
+
+Records visibility relationships between different areas.
+
+It helps bots evaluate:
+
+- Visible areas.
+- Positions with advantageous sightlines.
+- Potentially dangerous approaches.
+- Areas requiring additional caution.
+
+Visibility and movement accessibility must be evaluated independently.
+
+### Observed Routes
+
+Records navigation routes that bots have actually traveled.
+
+This allows the system to identify routes that have been validated through real movement.
+
+### Remembered Edges
+
+Stores previously observed connections between map positions.
+
+This allows bots to reuse navigation knowledge instead of repeatedly exploring the same areas.
+
+### Live Graph
+
+Live Graph is a continuously updated data layer based on actual bot activity.
+
+Its objectives include:
+
+- Discovering additional routes.
+- Detecting ineffective navigation paths.
+- Improving pathfinding.
+- Identifying locations that frequently cause movement failures.
+
+**Important:** Scanner Graph serves as a discovery and analysis data source. It must not automatically replace the validated Navigation Graph.
+
+## 4.3. Adaptive Pathfinding
+
+AI2 evaluates navigation routes using multiple factors instead of simply choosing the shortest path.
+
+A possible route evaluation model is:
+
+\[
+Cost(P)=
+w_dD+
+w_rR+
+w_oO+
+w_sS+
+w_fF
+\]
+
+Where:
+
+- D: Travel distance.
+- R: Navigation risk.
+- O: Obstacle interference.
+- S: Execution difficulty.
+- F: Previous route failure rate.
+- w: Weight assigned to each factor.
+
+Routes with lower costs should receive higher priority when they satisfy the current mission requirements.
+
+For example:
+
+A short route containing fences and difficult windows may be less effective than a slightly longer but safer alternative.
+
+AI2 should evaluate actual navigation efficiency rather than blindly choosing the shortest route.
+
+## 4.4. Anti-Stuck Intelligence
+
+Bots should not continue repeating an action when it produces no meaningful progress.
+
+The system should monitor:
+
+- Bot position over time.
+- Distance to the current objective.
+- Movement progress.
+- Collision frequency.
+- Obstacle traversal attempts.
+- Navigation route failures.
+
+When a bot is detected as stuck, AI2 can:
+
+1. Identify possible causes.
+2. Evaluate the current navigation route.
+3. Search for alternative Graph connections.
+4. Consider
 # SMARTBOT AI2
 ## Advanced Artificial Intelligence Architecture for Counter-Strike 1.6
 
